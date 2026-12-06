@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Корзина покупок с расчётом стоимости, скидок и доставки в магазине Hardware Shop."
+    />
+    <title>Корзина — Hardware Shop</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/main.js" defer></script>
+    <script src="js/shop.js" defer></script>
+  </head>
+
+  <body id="top">
+    <a class="skip-link" href="#main-content">
+      Перейти к основному содержимому
+    </a>
+
+    <header class="site-header">
+      <div class="top-bar">
+        <div class="top-bar__inner">
+          <span>
+            ТЦ «Горбушкин Двор», Багратионовский пр., 7 к3, пав. B2-114 · м.
+            Багратионовская · Ежедневно 10:00–21:00
+          </span>
+          <a class="top-bar__phone" href="tel:+74957482590">
+            +7 (495) 748-25-90
+          </a>
+        </div>
+      </div>
+
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <rect x="9" y="9" width="6" height="6" />
+            <path
+              d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"
+            />
+          </svg>
+          <span>Hardware Shop</span>
+          <span class="site-header__logo-badge">B2-114</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Меню
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="catalog.html">Каталог</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="about.html">О магазине</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="delivery.html">Доставка</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header-actions" id="header-actions">
+          <a
+            class="header-action-link"
+            href="favorites.html"
+            aria-label="Избранные товары"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+              />
+            </svg>
+            <span class="header-action-link__label">Избранное</span>
+            <span
+              class="header-action-link__badge"
+              id="header-fav-count"
+              hidden
+            >
+              0
+            </span>
+          </a>
+
+          <a
+            class="header-action-link header-action-link--active"
+            href="cart.html"
+            aria-current="page"
+            aria-label="Корзина"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path
+                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+              />
+            </svg>
+            <span class="header-action-link__label">Корзина</span>
+            <span
+              class="header-action-link__badge"
+              id="header-cart-count"
+              hidden
+            >
+              0
+            </span>
+          </a>
+
+          <a
+            class="header-action-link header-action-link--account"
+            id="header-account-link"
+            href="login.html"
+            aria-label="Войти или открыть личный кабинет"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span class="header-action-link__label" id="header-account-label">
+              Войти
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a class="breadcrumbs__link" href="index.html">Главная</a>
+        <span class="breadcrumbs__current" aria-current="page">Корзина</span>
+      </nav>
+
+      <section class="section">
+        <div class="favorites-toolbar">
+          <div>
+            <h1>Корзина покупок</h1>
+            <p class="catalog-results-info" id="cart-info" aria-live="polite">
+              Товаров в корзине: 0
+            </p>
+          </div>
+          <button
+            class="button button--secondary"
+            id="cart-clear-btn"
+            type="button"
+            hidden
+          >
+            Очистить корзину
+          </button>
+        </div>
+
+        <div class="cart-layout" id="cart-layout" hidden>
+          <!-- Список товаров -->
+          <div class="cart-items-list" id="cart-items-list"></div>
+
+          <!-- Итоги заказа и расчёт цены -->
+          <aside class="cart-summary" aria-label="Расчёт стоимости заказа">
+            <h2>Итого по заказу</h2>
+
+            <div class="cart-summary__rows">
+              <div class="cart-summary__row">
+                <span id="cart-summary-items-label">Товары (0 шт.)</span>
+                <span id="cart-summary-base">0 ₽</span>
+              </div>
+              <div
+                class="cart-summary__row cart-summary__row--discount"
+                id="cart-summary-discount-row"
+                hidden
+              >
+                <span>Скидка каталога</span>
+                <span id="cart-summary-discount">-0 ₽</span>
+              </div>
+              <div
+                class="cart-summary__row cart-summary__row--discount"
+                id="cart-summary-promo-row"
+                hidden
+              >
+                <span>Промокод (<span id="cart-promo-name"></span>)</span>
+                <span id="cart-summary-promo">-0 ₽</span>
+              </div>
+              <div class="cart-summary__row">
+                <span>Доставка</span>
+                <span id="cart-summary-delivery">Бесплатно</span>
+              </div>
+            </div>
+
+            <div class="cart-promo">
+              <label class="order-form__label" for="cart-promo-input">
+                Промокод
+              </label>
+              <div class="cart-promo__controls">
+                <input
+                  class="order-form__input"
+                  id="cart-promo-input"
+                  type="text"
+                  placeholder="GORBUSHKA5"
+                />
+                <button
+                  class="button button--secondary"
+                  id="cart-promo-apply"
+                  type="button"
+                >
+                  Применить
+                </button>
+              </div>
+              <small class="order-form__hint">
+                Промокод для скидки 5%: <strong>GORBUSHKA5</strong>
+              </small>
+              <small
+                class="order-form__error"
+                id="cart-promo-status"
+                aria-live="polite"
+                hidden
+              ></small>
+            </div>
+
+            <fieldset class="cart-delivery-options">
+              <legend>Способ получения</legend>
+              <label class="cart-delivery-option">
+                <input
+                  type="radio"
+                  name="cart-delivery"
+                  value="pickup"
+                  checked
+                />
+                <span>
+                  Самовывоз в ТЦ «Горбушкин Двор» (пав. B2-114)
+                  <small>Бесплатно · сегодня</small>
+                </span>
+              </label>
+              <label class="cart-delivery-option">
+                <input type="radio" name="cart-delivery" value="courier" />
+                <span>
+                  Курьером по Москве
+                  <small>450 ₽ (бесплатно от 50 000 ₽)</small>
+                </span>
+              </label>
+              <label class="cart-delivery-option">
+                <input type="radio" name="cart-delivery" value="cdek" />
+                <span>
+                  СДЭК по России со страховкой
+                  <small>350 ₽ · 2–5 дней</small>
+                </span>
+              </label>
+            </fieldset>
+
+            <div class="cart-summary__total">
+              <span>К оплате</span>
+              <strong id="cart-summary-total">0 ₽</strong>
+            </div>
+
+            <form
+              class="cart-checkout-box"
+              id="cart-checkout-form"
+              action="#"
+              method="post"
+              novalidate
+            >
+              <div class="order-form__field">
+                <label class="order-form__label" for="cart-customer-name">
+                  Ваше имя
+                </label>
+                <input
+                  class="order-form__input"
+                  id="cart-customer-name"
+                  name="name"
+                  type="text"
+                  placeholder="Введите имя"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="order-form__field">
+                <label class="order-form__label" for="cart-customer-phone">
+                  Телефон для подтверждения
+                </label>
+                <input
+                  class="order-form__input"
+                  id="cart-customer-phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="+7 (900) 000-00-00"
+                  autocomplete="tel"
+                  required
+                />
+              </div>
+
+              <button
+                class="button button--primary cart-checkout-btn"
+                type="submit"
+              >
+                Оформить заказ
+              </button>
+            </form>
+          </aside>
+        </div>
+
+        <p
+          class="success-message"
+          id="cart-success-message"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+
+        <div class="catalog-empty cart-empty" id="cart-empty" hidden>
+          <h2>Ваша корзина пока пуста</h2>
+          <p>
+            Добавьте видеокарты, процессоры, смартфоны или периферию из каталога
+            — здесь автоматически рассчитается итоговая стоимость с учётом
+            скидок и доставки.
+          </p>
+          <a class="button button--primary" href="catalog.html">
+            Перейти в каталог
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__grid">
+          <div class="site-footer__col site-footer__col--brand">
+            <a class="site-footer__brand" href="index.html">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+                <path
+                  d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"
+                />
+              </svg>
+              <span>Hardware Shop</span>
+            </a>
+            <p class="site-footer__desc">
+              Магазин компьютерных комплектующих, игровых видеокарт, процессоров
+              и оригинальных смартфонов в Москве.
+            </p>
+          </div>
+
+          <nav class="site-footer__nav" aria-label="Разделы сайта">
+            <h2 class="site-footer__heading">Покупателям</h2>
+            <ul class="site-footer__list">
+              <li><a href="about.html">О магазине</a></li>
+              <li><a href="delivery.html">Доставка и оплата</a></li>
+              <li><a href="order.html">Оформление заявки</a></li>
+              <li><a href="warranty.html">Гарантия и возврат</a></li>
+            </ul>
+          </nav>
+
+          <div class="site-footer__col site-footer__col--contacts">
+            <h2 class="site-footer__heading">Павильон на Горбушке</h2>
+            <address class="site-footer__contacts">
+              <span>
+                📍 г. Москва, Багратионовский проезд, д. 7, корп. 3, ТЦ
+                «Горбушкин Двор», пав. B2-114
+              </span>
+              <span>
+                📞 <a href="tel:+74957482590">+7 (495) 748-25-90</a> с 10:00 до
+                21:00
+              </span>
+              <a href="mailto:info@gorbushkatech.ru"
+                >📧 info@gorbushkatech.ru</a
+              >
+              <a href="contacts.html#map">🗺️ Смотреть на Яндекс Картах</a>
+            </address>
+          </div>
+
+          <div class="site-footer__col site-footer__col--payments">
+            <h2 class="site-footer__heading">Оплата</h2>
+            <ul class="site-footer__payments-list">
+              <li class="payment-item">
+                <img
+                  class="payment-icon-img"
+                  src="https://logo-teka.com/wp-content/uploads/2025/06/sbp-logo.svg"
+                  alt="СБП"
+                  width="96"
+                  height="96"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+              <li class="payment-item">
+                <svg
+                  class="payment-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"
+                  />
+                </svg>
+                <span>Карты</span>
+              </li>
+              <li class="payment-item">
+                <svg
+                  class="payment-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"
+                  />
+                </svg>
+                <span>Наличные</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p class="site-footer__copyright">
+            &copy; 2026 Hardware Shop. Все права защищены.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="#top"
+      class="scroll-top"
+      id="scroll-top"
+      aria-label="Вернуться в начало страницы"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+      </svg>
+    </a>
+  </body>
+</html>
